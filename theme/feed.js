@@ -8,7 +8,7 @@ async function followFeed(config, accept, unavailable = () => {}) {
   const slot="gta6-archive-v2:"+config.repo+":"+config.key;
   const origins={
     official:["https://www.rockstargames.com/newswire/article/","https://support.rockstargames.com/articles/","https://www.take2games.com/ir/news/"],
-    cnf:["https://git.gtahub.st/github/gamingwithhomie--larp/releases/tag/"],amd:["https://github.com/iceboerg00/larp-amd/releases/tag/"],
+    cnf:["https://github.com/larpcity/larp/releases/tag/","https://git.gtahub.st/github/gamingwithhomie--larp/releases/tag/"],amd:["https://github.com/iceboerg00/larp-amd/releases/tag/"],
     rv:["https://github.com/VGLALALA/ReVictory-RDNA3/releases/tag/"],darner:["https://git.gtahub.st/TrustNo1/Darner/releases/tag/"]
   };
   let revision=0, known={}, busy=false;

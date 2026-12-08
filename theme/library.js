@@ -497,7 +497,7 @@
       if (releaseLink) {
         releaseLink.href = entry.url;
         releaseLink.textContent = entry.url;
-        releaseLink.setAttribute("aria-label", "在 " + channel.sourceLabel + " 查看 " + entry.title + " 的原始发布页");
+        releaseLink.setAttribute("aria-label", "在 " + (entry.url.startsWith("https://github.com/") ? "GitHub" : channel.sourceLabel) + " 查看 " + entry.title + " 的原始发布页");
       }
       content.replaceChildren();
       content.lang = "zh-CN";

@@ -6,7 +6,7 @@ const src=readFileSync(new URL('./theme/feed.js',import.meta.url),'utf8');
 const {publicKey,privateKey}=generateKeyPairSync('ed25519');
 const config={repo:'example/news',branch:'master',key:publicKey.export({type:'spki',format:'der'}).subarray(-32).toString('hex')};
 const article={channel:'cnf',url:'https://git.gtahub.st/github/gamingwithhomie--larp/releases/tag/v1',date:'2026-12-09',id:'auto-01234567890123456789',title:'测试',english:'Original markdown',chinese:'中文',summary:'更新'};
-const raw=Buffer.from(JSON.stringify([article]));
+let raw=Buffer.from(JSON.stringify([article]));
 const hash=createHash('sha256').update(raw).digest('hex');
 function envelope(revision,key=privateKey,checksum=hash){
   const payload=Buffer.from(JSON.stringify({schema:2,revision,count:1,bundles:[{path:'downloads/cnf-'+checksum+'.json',sha256:checksum,count:1}]}));
@@ -43,3 +43,13 @@ throttled=false;
 await timer.fn();
 assert.deepEqual(received,[1]);
 assert.equal(timer.delay,30*60_000);
+
+for (const [url, expected] of [
+  ['https://github.com/larpcity/larp/releases/tag/v1.2.5', ['Original markdown']],
+  ['https://github.com/other/larp/releases/tag/v1.2.5', []]
+]) {
+  cache.clear();
+  raw = Buffer.from(JSON.stringify([{...article, url}]));
+  reply = envelope(4, privateKey, createHash('sha256').update(raw).digest('hex'));
+  assert.deepEqual(await read(), expected);
+}
