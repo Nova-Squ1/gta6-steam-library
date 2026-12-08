@@ -103,7 +103,7 @@ internal static partial class Installer {
             foreach(string name in absent.OrderByDescending(n=>n.Contains('\\')))
                 PutNew(Destination(name),parts[name],recovery);
         } catch {
-            if (Directory.Exists(recovery)) Remove();
+            if (Directory.Exists(recovery)) Remove(rollbackInstall:true);
             if (Directory.Exists(stage)) {
                 ClearOwnedTheme(pending,state[1]);
                 foreach(string n in new[]{"original.dll","receipt.txt","owned.parts","owned.dirs"}) File.Delete(Path.Combine(stage,n));
@@ -113,12 +113,22 @@ internal static partial class Installer {
         }
         Console.WriteLine("Installed for " + id + " session " + state[1]);
     }
-    static void Remove() {
+    // Pre-existing binaries go outside Steam's load paths. The session directory
+    // also makes an interrupted uninstall safe to retry.
+    static void SaveInactive(string source, string directory, string name) {
+        if (!File.Exists(source)) return;
+        Directory.CreateDirectory(directory);
+        string destination = Path.Combine(directory, name);
+        if (!File.Exists(destination)) File.Move(source, destination);
+        else if (Digest(File.ReadAllBytes(source)) == Digest(File.ReadAllBytes(destination))) File.Delete(source);
+        else throw new IOException("备份目录已有其他文件：" + destination);
+    }
+    static void Remove(bool rollbackInstall) {
         var state=ReadReceipt();
         string backup=Path.Combine(recovery,"original.dll");
         bool clean=state[2]==CleanInstall;
         string installed=File.Exists(core) ? Digest(File.ReadAllBytes(core)) : CleanInstall;
-        if(installed!=state[3] && installed!=state[2]) throw new IOException("Millennium changed independently. Keeping recovery data.");
+        if(installed!=state[3] && installed!=state[2] && installed!=CleanInstall) throw new IOException("Millennium changed independently. Keeping recovery data.");
         var parts=RuntimeParts();
         string partList=Path.Combine(recovery,"owned.parts"), dirList=Path.Combine(recovery,"owned.dirs");
         string[] absent=File.Exists(partList) ? File.ReadAllLines(partList) : new string[0];
@@ -130,13 +140,24 @@ internal static partial class Installer {
                 throw new IOException("文件已被其他程序修改，已保留：" + dest);
         }
         RemoveEntry();
-        if(installed==state[3]) {
-            if(clean) File.Delete(core);
-            else {
+        if (rollbackInstall) {
+            if (!clean && installed != state[2]) {
                 var original=File.ReadAllBytes(backup);
                 if(Digest(original)!=state[2]) throw new IOException("Recovery core checksum mismatch");
                 Write(core,original);
+            } else if (clean && installed == state[3]) File.Delete(core);
+        } else {
+            string inactive=Path.Combine(Path.GetDirectoryName(recovery), "GTA6-Library-Backup-"+state[1]);
+            // The stock bootstrap shows an error at every Steam launch if its core is missing.
+            if (installed == state[3] || installed == CleanInstall) {
+                const string loader="wsock32.dll";
+                string path=Destination(loader);
+                if (!absent.Contains(loader, StringComparer.OrdinalIgnoreCase) && File.Exists(path)
+                    && Digest(File.ReadAllBytes(path)) == Digest(parts[loader]))
+                    SaveInactive(path,inactive,loader);
+                if (installed == state[3]) File.Delete(core);
             }
+            if (!clean) SaveInactive(backup,inactive,"millennium.dll");
         }
         foreach(string name in absent) File.Delete(Destination(name));
         ClearOwnedTheme(folder,state[1]);
@@ -147,6 +168,6 @@ internal static partial class Installer {
             string path=Destination(name);
             if(Directory.Exists(path) && !Directory.EnumerateFileSystemEntries(path).Any()) Directory.Delete(path);
         }
-        Console.WriteLine(clean ? "Removed bundled theme runtime" : "Restored original Millennium core");
+        Console.WriteLine(rollbackInstall ? "Rolled back incomplete installation" : "Removed GTA VI library interface");
     }
 }

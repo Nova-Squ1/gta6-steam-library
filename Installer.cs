@@ -107,7 +107,7 @@ internal static partial class Installer {
             if (opts.SequenceEqual(new[]{"preview"})) { Preview(root,false); return 0; }
             if (interactive) {
                 bool installed = Directory.Exists(recovery);
-                string question = installed ? "卸载 GTA VI 库界面？已有的 Millennium 安装将恢复。" : "安装 GTA VI 库界面？所需组件已随安装包提供。";
+                string question = installed ? "卸载 GTA VI 库界面？" : "安装 GTA VI 库界面？所需组件已随安装包提供。";
                 var answer=MessageBox.Show(question + "\n如果 Steam 正在运行，将正常退出并在完成后重新打开。\n\n是：继续　否：预览　取消：退出","GTA VI 库界面",MessageBoxButtons.YesNoCancel);
                 if(answer==DialogResult.Cancel) return 0;
                 if(answer==DialogResult.No) { Preview(root,true); return 0; }
@@ -144,9 +144,9 @@ internal static partial class Installer {
                             case "install":
                                 bool fresh=!Directory.Exists(recovery);
                                 Install(id);
-                                try { ApplyEntry(plan); } catch { if(fresh)Remove(); throw; }
+                                try { ApplyEntry(plan); } catch { if(fresh)Remove(rollbackInstall:true); throw; }
                                 break;
-                            case "uninstall": Remove(); break;
+                            case "uninstall": Remove(rollbackInstall:false); break;
                             default: throw new ArgumentException("Unknown command");
                         }
                     } finally {

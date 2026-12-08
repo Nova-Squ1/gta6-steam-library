@@ -169,5 +169,11 @@ with tempfile.TemporaryDirectory(prefix="gta6-library-test-") as tmp:
     run(command+["install"])
     assert hashfile(core)==installed
     run(command+["uninstall"])
-    assert all(hashfile(space/name)==digest for name,digest in baseline.items())
-    print("Verified offline single EXE, missing VDF and new shortcuts, launcher arguments, existing art and other library entries, 3 runtime components, 5 online news tabs, empty first launch and verified cache, reversible uninstall and existing Millennium.")
+    assert not core.exists() and not (space/"wsock32.dll").exists()
+    saved, = (space/"millennium").glob("GTA6-Library-Backup-*")
+    assert hashfile(saved/"millennium.dll") == baseline["millennium/lib/millennium.dll"]
+    assert hashfile(saved/"wsock32.dll") == baseline["wsock32.dll"]
+    for name,digest in baseline.items():
+        if name not in ("wsock32.dll", "millennium/lib/millennium.dll"):
+            assert hashfile(space/name) == digest
+    print("Verified offline single EXE, missing VDF and new shortcuts, launcher arguments, existing art and other library entries, 3 runtime components, 5 online news tabs, empty first launch and verified cache, uninstall with existing Millennium left inactive.")
