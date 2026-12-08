@@ -1,0 +1,218 @@
+._1TGl52GwsFQg3CXUYvThP-[data-gta6-cnf] {
+  display: block; min-height: 0; padding: 0; border: 0; overflow: hidden; contain: paint;
+}
+[data-gta6-cnf] .cnf-feed div { text-align: start; }
+.cnf-feed { font-family: inherit; }
+.cnf-feed .cnf-lead, .cnf-feed .cnf-story {
+  box-sizing: border-box; height: auto; max-width: 100%; margin: 0;
+}
+.cnf-feed .cnf-story + .cnf-story { margin-top: 10px; }
+.cnf-story-link { display: block; text-decoration: none; }
+.cnf-story-link:focus-visible { outline: 2px solid #66c0f4; outline-offset: -2px; }
+.cnf-feed .cnf-copy { min-width: 0; max-height: none; }
+.cnf-picture .cnf-art { width: 100%; height: 100%; background-position: center; background-size: cover; background-repeat: no-repeat; }
+.cnf-activity-heading { margin: 32px 0 18px; color: #a3adb5; font-size: 16px; font-weight: 400; }
+.cnf-feed .cnf-day { margin: 0 0 24px; }
+.cnf-feed .cnf-day h3 { margin: 0 0 8px; font-weight: 400; }
+.cnf-bullet-icon { align-self: center; flex: 0 0 44px; font: 30px/1 sans-serif; color: #929aa1; }
+.cnf-feed { container-type: inline-size; }
+@container (max-width: 560px) {
+  .cnf-feed .cnf-picture { min-width: 0; width: 34%; height: auto; aspect-ratio: 16/9; align-self: start; }
+  .cnf-feed .cnf-copy { flex: 1; }
+}
+@container (max-width: 390px) {
+  .cnf-feed .cnf-lead ._2gv3EsHSu5dMQyMqaz-W9t { display: block; }
+  .cnf-feed .cnf-lead .cnf-picture { width: 100%; min-height: 0; box-sizing: border-box; padding-inline-end: 0; margin-bottom: 8px; }
+}
+.cnf-art-launch { background-image: var(--gta6-artb4aa637c5aced2d4); }
+.cnf-art-merch { background-image: var(--gta6-artaf94f6599894c943); }
+.cnf-art-deluxe { background-image: var(--gta6-art68f07e18f818ca38); }
+.cnf-art-album { background-image: var(--gta6-artd34591ebe5caaf25); }
+.cnf-art-preload { background-image: var(--gta6-art3be27b4683683a7c); }
+.cnf-art-festival { background-image: var(--gta6-art9d7fae15094a7910); }
+.cnf-art-gallery { background-image: var(--gta6-artd686e26f2aefd940); }
+.cnf-art-schedule { background-image: var(--gta6-art83bdf7d2d007b764); }
+.cnf-art-score { background-image: var(--gta6-art5ed9c3eae745cf5b); }
+.cnf-art-trailer { background-image: var(--gta6-art11826dd8345e5741); }
+.cnf-art-radio { background-image: var(--gta6-art6ac4c91099033568); }
+.cnf-art-collection { background-image: var(--gta6-art0deb5d99b50ff66b); }
+.cnf-art-box { background-image: var(--gta6-arte33e6df9e26eee96); }
+.cnf-art-announcealbum { background-image: var(--gta6-artf65bac2c0c8b7d26); }
+.cnf-art-longlook { background-image: var(--gta6-art913a55e55104bbd7); }
+.cnf-art-preorders { background-image: var(--gta6-art57a2853062cd68b2); }
+.cnf-art-trailer2 { background-image: var(--gta6-art4c16049d83158842); }
+.cnf-art-trailer1 { background-image: var(--gta6-artf1714cd33618893a); }
+
+
+/* Square off the Steam shortcut wrapper as well as the featured event inside it. */
+._1TGl52GwsFQg3CXUYvThP-[data-gta6-cnf],
+.cnf-feed .cnf-lead, .cnf-feed .cnf-lead * { border-radius: 0 !important; }
+
+dialog.cnf-reader {
+  position: fixed; inset: auto; margin: 0; padding: 0; border: 0; max-width: none;
+  max-height: none; box-sizing: border-box; overflow: hidden; color: #d6d7da;
+  font-family: inherit; background: rgba(10,12,16,.68); backdrop-filter: blur(7px);
+}
+.cnf-reader::backdrop { background: transparent; }
+.cnf-reader[open] { display: grid; place-items: start center; }
+.cnf-reader-shell { width: min(82%, 920px); position: relative; margin-top: clamp(20px, 6vh, 64px); }
+.cnf-reader-page {
+  max-height: min(84vh, var(--cnf-page-height, 84vh));
+  overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  border: 1px solid #414248; border-radius: 4px; background: #24262b;
+  box-shadow: 0 16px 56px #000a;
+}
+.cnf-reader-banner { width: 100%; aspect-ratio: 5/1; background-color: #202630; background-position: center 43%; background-size: cover; }
+.cnf-reader-header { padding: 18px 25px 16px; background: linear-gradient(110deg,#41424a,#2c3037 80%); }
+.cnf-reader-meta { display:flex; align-items:baseline; gap:7px; color:#b1b2b6; font-size:14px; }
+.cnf-reader-meta span { color: #24a8ff; }
+.cnf-reader-header .cnf-release-source { display:block; width:fit-content; max-width:100%; margin-top:6px; color:#78bed6; text-decoration:none; font-size:14px; line-height:1.4; overflow-wrap:anywhere; }
+.cnf-reader-header .cnf-release-source:hover,.cnf-reader-header .cnf-release-source:focus-visible { color:#bceaff; text-decoration:underline; }
+.cnf-reader-header h1 { margin: 5px 0 0; color: #e6e6e8; font-size: clamp(21px, 2.2vw, 29px); font-weight: 300; line-height: 1.35; }
+.cnf-reader-body { padding: 24px 25px 27px; background: linear-gradient(115deg,#33343a,#23252a); color:#d0d0d2; font-size:16px; line-height:1.65; }
+.cnf-reader-body p { margin: 0 0 22px; }
+.cnf-reader-controls { position:absolute; left:calc(100% - 7px); top:clamp(18px,4vw,50px); display:grid; gap:7px; }
+.cnf-reader-controls button {
+  display:grid; place-items:center; width:40px; height:28px; padding:0; margin:0;
+  border:1px solid #686972; border-radius:4px; color:#d0d1d8;
+  background:#41424b; font-family:inherit; font-size:22px; line-height:1; cursor:pointer;
+}
+.cnf-reader-controls button:first-child { border-radius:50%; height:40px; font-size:30px; font-weight:300; }
+.cnf-reader-controls button:hover:not(:disabled), .cnf-reader-controls button:focus-visible { background:#575a64; color:white; }
+.cnf-reader-controls button:disabled { color:#81838a; opacity:.55; cursor:default; }
+@media(max-width:640px) {
+  .cnf-reader-shell { width:calc(100% - 62px); margin-left:-18px; }
+  .cnf-reader-controls { left:calc(100% + 2px); }
+  .cnf-reader-controls button { width:30px; }
+  .cnf-reader-controls button:first-child { height:30px; }
+  .cnf-reader-header,.cnf-reader-body { padding:14px 16px; }
+}
+
+.cnf-reader-banner.cnf-art-album { background-image: var(--gta6-art0a13b1ebe2792fdb); }
+.cnf-reader-banner.cnf-art-announcealbum { background-image: var(--gta6-art9e5b473e40683a99); }
+.cnf-reader-banner.cnf-art-box { background-image: var(--gta6-art906e31fe76df7191); }
+.cnf-reader-banner.cnf-art-collection { background-image: var(--gta6-art576dedf5f2591f1c); }
+.cnf-reader-banner.cnf-art-deluxe { background-image: var(--gta6-artab37baee7a04a243); }
+.cnf-reader-banner.cnf-art-festival { background-image: var(--gta6-art252bd4f3f7223d5e); }
+.cnf-reader-banner.cnf-art-gallery { background-image: var(--gta6-artbe6b1aa9e34e0ffd); }
+.cnf-reader-banner.cnf-art-launch { background-image:var(--gta6-artaa48e68b93490e5c); }
+.cnf-reader-banner.cnf-art-longlook { background-image: var(--gta6-art10ac4cda4f032b97); }
+.cnf-reader-banner.cnf-art-merch { background-image: var(--gta6-art991456a95b58d4af); }
+.cnf-reader-banner.cnf-art-preload { background-image: var(--gta6-art2329cf1acafeb17d); }
+.cnf-reader-banner.cnf-art-preorders { background-image: var(--gta6-arta6e56baf12191a25); }
+.cnf-reader-banner.cnf-art-radio { background-image: var(--gta6-arta17637176cd73d60); }
+.cnf-reader-banner.cnf-art-schedule { background-image: var(--gta6-artf7a1ed4aa6f9e8ce); }
+.cnf-reader-banner.cnf-art-score { background-image: var(--gta6-artf75e1d7f00e93c1d); }
+.cnf-reader-banner.cnf-art-trailer { background-image: var(--gta6-art924f2b040254b913); }
+.cnf-reader-banner.cnf-art-trailer1 { background-image: var(--gta6-art8bb45ad4cf2054e6); }
+.cnf-reader-banner.cnf-art-trailer2 { background-image: var(--gta6-art8ae8c5ef921791c2); }
+
+
+.cnf-channel-bar { margin: 0 0 25px; }
+.cnf-channel-surface { border-top: 1px solid #ffffff12; border-radius: 2px; }
+.cnf-channel-bar .cnf-channel-links { display: flex; flex-wrap: wrap; align-items: center; }
+.cnf-channel-links > div { position: static; }
+.cnf-channel-links > div:last-child { margin-inline-end: 0; }
+.cnf-channel-bar button { display: block; appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cnf-channel-bar button > span { display: block; }
+.cnf-channel-bar button[aria-selected="true"]:not(:hover) > span > span { color: hsla(0,0%,100%,.54); }
+.cnf-channel-bar button:focus-visible { outline: 1px solid #9abbd1; outline-offset: 1px; }
+.cnf-reader-banner.cnf-release-banner {
+  display:grid; align-items:end; box-sizing:border-box; padding:20px 25px;
+  font:inherit; font-size:clamp(19px,3vw,34px); font-weight:500; color:#e5eaf0;
+  background:linear-gradient(115deg,#254559,#192933 75%);
+}
+.cnf-reader-banner.cnf-release-banner.amd { background:linear-gradient(115deg,#623b37,#2b2428 75%); }
+.cnf-portwatch { font-family:inherit; text-align:start; color:#cbd3db; background:#242d37; padding:6px 12px 7px; box-sizing:border-box; font-size:13px; }
+.cnf-lead > .cnf-portwatch { margin:0; border-top:1px solid #ffffff13; overflow-x:auto; }
+.cnf-portwatch thead a {color:#71c6f6; font-size:inherit; white-space:nowrap; text-decoration:none;}
+.cnf-portwatch table { border-collapse:collapse; width:100%; min-width:335px; table-layout:fixed; font-size:13px; }
+.cnf-portwatch th,.cnf-portwatch td { text-align:center; font-variant-numeric:tabular-nums; padding:4px 3px; line-height:1.35; font-weight:400; border-bottom:1px solid #ffffff13; }
+.cnf-portwatch th:first-child { text-align:left; }
+.cnf-portwatch thead th {color:#a1afba;font-size:12px;}
+.cnf-reader-banner.cnf-release-banner.rv {background:linear-gradient(110deg,#385a51,#20302d);}
+.cnf-reader-banner.cnf-release-banner.darner {background:linear-gradient(110deg,#50516d,#282a39);}
+
+.cnf-release-text { margin: 0 0 20px; overflow-wrap: anywhere; }
+.cnf-release-text h1,.cnf-release-text h2,.cnf-release-text h3,.cnf-release-text h4 { margin: 1.1em 0 .4em; font-size: 1.12em; color:#e6e9ef; }
+.cnf-release-text p { margin: 0 0 .85em; }
+.cnf-release-text ul,.cnf-release-text ol { padding-inline-start: 1.7em; margin: .4em 0 1em; }
+.cnf-release-text ul { list-style:disc; } .cnf-release-text ol { list-style:decimal; }
+.cnf-release-text li { margin-bottom:.35em; }
+.cnf-release-text pre { overflow: auto; white-space: pre-wrap; padding:10px; background:#1c2025; }
+.cnf-release-text table { display:block; overflow-x:auto; width:100%; border-collapse:collapse; }
+.cnf-release-text th,.cnf-release-text td { padding:5px 8px; border:1px solid #ffffff25; text-align:start; }
+.cnf-release-text a { color: #78c9f6; }
+/* Local editorial covers: Vice City / Leonida Keys (Rockstar), AMD issue 775,
+   ReVictory-RDNA3 launcher background and Darner docs/darner-logo.png. */
+.cnf-project-art {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; height:auto;
+  aspect-ratio:4.06 / 1; display:flex; align-items:flex-end; box-sizing:border-box;
+  padding:clamp(14px,2.6%,32px); background-color:#1b2630;
+  background-image:var(--project-shade),var(--project-image);
+  background-position:center; background-size:cover; background-repeat:no-repeat;
+}
+.cnf-picture > .cnf-project-art { width:100%; height:100%; aspect-ratio:auto; padding:6%; container-type:inline-size; }
+.cnf-picture > .cnf-project-art .cnf-project-wordmark { font-size:clamp(20px,13cqw,46px); max-width:100%; }
+.cnf-project-art .cnf-project-wordmark {
+  position:relative; color:#fff; font-family:inherit; font-size:clamp(27px,4vw,55px);
+  font-weight:750; line-height:1; letter-spacing:-.045em; text-shadow:0 2px 10px #0009;
+}
+.cnf-project-cnf { --project-shade:linear-gradient(85deg,#1c131de8 0%,#34202f85 25%,transparent 65%); --project-image:var(--gta6-art7a10e535a253a603); }
+.cnf-project-amd { --project-shade:linear-gradient(85deg,#251718e8 0%,#43272755 34%,transparent 75%); --project-image:var(--gta6-art72d3f94e0abf73bd); }
+.cnf-project-rv { --project-shade:linear-gradient(85deg,#14253bcf 0%,#25354b72 31%,transparent 65%); --project-image:var(--gta6-art8d4b7ed98f3f1892); }
+.cnf-project-darner { --project-shade:linear-gradient(90deg,#081f20fa 2%,#162d2be8 24%,#182f2c75 60%,#1c38372b); --project-image:var(--gta6-art10b5ab9eae212fb8); align-items:center; }
+.cnf-project-darner .cnf-project-wordmark {
+  width:clamp(100px,24%,215px); height:88%; max-height:112px;
+  color:transparent; text-shadow:none; background:var(--gta6-artc1521a61114cda04) left center / contain no-repeat;
+}
+@media(max-width:580px){.cnf-project-art{aspect-ratio:3.2/1;}}
+
+.cnf-feed button.cnf-story-link {
+  width: 100%; margin: 0; padding: 0; border: 0; background-color: transparent;
+  color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.cnf-reader-page { overflow-anchor: none; scroll-behavior: auto; }
+
+.cnf-language-block + .cnf-language-block { margin-top: 2em; }
+
+.cnf-game-info { z-index:1; container-type:inline-size; }
+@media (prefers-reduced-motion:reduce) {
+  .cnf-game-info.cnf-game-info, .cnf-game-info.cnf-game-info > div { transition:none !important; }
+}
+.cnf-game-info img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.cnf-game-info ._3cntzF30xAuwn1ARWJjvCb { line-height: 1.5; }
+.cnf-info-feature { display: flex; align-items: center; gap: 8px; margin: 0 0 5px; font-size: 14px; color: #92979a; }
+.cnf-info-feature svg { width: 20px; height: 18px; fill: currentColor; }
+button.cnf-info-toggle { appearance: none; border: 0; padding: 0; cursor: pointer; }
+button.cnf-info-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+button.cnf-info-toggle:focus-visible { outline: 2px solid #67c1f5; outline-offset: 1px; }
+@container (max-width: 640px) {
+  .cnf-game-info ._37mmOlZM_8n5yJAG5CHiW7 { grid-template-columns: minmax(65px,15%) 1fr; grid-template-areas: "portrait desc" "portrait stats" "portrait features"; gap: 6px 12px; }
+  .cnf-game-info .nkIX48cHLbjc0eaP5CNmM { flex-wrap: wrap; flex-direction: row; gap: 8px; }
+}
+.cnf-reader .cnf-news-footer { padding: 0 25px 28px; background: linear-gradient(115deg,#33343a,#23252a); line-height: 1.45; font-size: 16px; }
+.cnf-reader .cnf-news-source { color: #78bed6; text-decoration: none; }
+.cnf-reader .cnf-news-source:hover { color: #bceaff; text-decoration: underline; }
+.cnf-reader .cnf-news-social { margin-top: 3.5em; color: #a4aab0; }
+.cnf-reader .cnf-social-icons { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cnf-reader .cnf-social-link { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 28px; color: #a5a8ad; }
+.cnf-reader .cnf-social-link svg { width: 24px; height: 24px; fill: currentColor; }
+.cnf-reader .cnf-social-link:hover { color: #fff; }
+.cnf-news-footer a:focus-visible { outline: 2px solid #67c1f5; outline-offset: 2px; }
+
+/* Match the native split button geometry only while the shortcut can launch locally. */
+.cnf-device-toggle { display:none !important; }
+._1FnJ6dPuknQFQ2RTpKTI16._3cI5TXsFX3bvpR-7EBOtxq:not(._1Pb6PMh_3L5p5NzuUz0Pp9):has(> ._3ydigb6zZAjJ0JCDgHwSYA:not(.PAXwrnWT2WwF_jokVT1q0)):has(> .cnf-device-toggle) {
+  min-width:218px;
+  & > ._3ydigb6zZAjJ0JCDgHwSYA { border-radius:2px 0 0 2px; }
+  & > ._2q-gZ3XJzlvSGHSF-GvSmi:not(.cnf-device-toggle) { display:none; }
+  & > .cnf-device-toggle { display:flex !important; align-items:center; justify-content:center; border:0; appearance:none; cursor:pointer; }
+}
+div.NarrowRightPanel ._1FnJ6dPuknQFQ2RTpKTI16._3cI5TXsFX3bvpR-7EBOtxq:not(._1Pb6PMh_3L5p5NzuUz0Pp9):has(> .cnf-device-toggle):has(> ._3ydigb6zZAjJ0JCDgHwSYA:not(.PAXwrnWT2WwF_jokVT1q0)) { min-width:168px; }
+.cnf-device-toggle svg { width:15px; height:15px; fill:white; }
+.cnf-device-toggle:focus-visible { outline:2px solid #66c0f4; outline-offset:1px; }
+.cnf-device-menu { position:fixed; inset:auto; box-sizing:border-box; margin:0; padding:0; border:0; background:#3d4450; color:#dcdedf; box-shadow:0 6px 16px #0006; font:inherit; }
+.cnf-device-item { display:flex; width:100%; height:40px; padding:0 20px; align-items:center; gap:10px; background:transparent; color:inherit; border:0; font:inherit; font-size:14px; cursor:pointer; }
+.cnf-device-item svg { width:18px; height:18px; fill:#1a9fff; }
+.cnf-device-item:hover,.cnf-device-item:focus-visible { background:#49515d; color:#fff; }
