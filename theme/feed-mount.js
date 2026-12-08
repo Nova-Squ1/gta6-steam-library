@@ -17,7 +17,8 @@
     newsStatus = "这个栏目暂时没有文章。";
     for (const channel of channels) {
       channel.items = articles.filter(a => a.channel === channel.id).map(a => ({
-        ...a, body: a.summary, kind: channel.id === "official" ? "新闻" : "版本更新"
+        ...a, artwork: channel.id === "official" ? newsArtwork(a.url) : undefined,
+        body: a.summary, kind: channel.id === "official" ? "新闻" : "版本更新"
       })).sort((a, b) => b.date.localeCompare(a.date));
     }
     if (activeReader?.open) activeReader.addEventListener("close", repaintNews, {once:true});

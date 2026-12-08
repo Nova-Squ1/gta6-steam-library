@@ -74,13 +74,21 @@ with tempfile.TemporaryDirectory(prefix="gta6-library-test-") as tmp:
       const tabs=[...document.querySelectorAll('[role=tab]')]; if(!tabs.length || !document.querySelector(".cnf-story-link"))return;
       clearInterval(timer);let count=0; try {
         if(tabs.map(t=>t.textContent).join("|")!=="新闻|Larp|LarpAMD|ReVictory|Darner")throw Error("tabs");
+        const covers = new Set();
         for(const [i,t] of tabs.entries()){t.click();
           if(document.querySelectorAll(".cnf-portwatch").length!==(i?1:0))throw Error("metrics");
           for(const link of document.querySelectorAll(".cnf-story-link")){link.click();
             const d=document.querySelector("dialog[open]");
             if(!d.querySelector('[lang=zh-CN]').textContent.trim()||!d.querySelector('[lang=en]').textContent.trim())throw Error("article");
+            const art=link.querySelector(".cnf-art");
+            if(i===0 && art) {
+              const name=Array.from(art.classList).find(c=>c.startsWith("cnf-art-"));
+              if(!name || !d.querySelector(".cnf-reader-banner").classList.contains(name))throw Error("news banner");
+              covers.add(name);
+            }
             d.close();count++;
           }
+          if(i===0 && document.querySelectorAll(".cnf-art").length>1 && covers.size<2)throw Error("repeated news artwork");
         }
         document.title="Verified "+count+" articles";
       }catch(e){document.title="Failed "+e.message}

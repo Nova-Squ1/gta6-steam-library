@@ -38,6 +38,34 @@
     return el;
   }
   let newsStatus = "正在从 Gitee 加载文章…";
+  // Newswire article IDs survive feed migrations and changes to a headline's URL slug.
+  const newswireArtwork = new Map([
+    ["39akk424a9oo53", "launch"],
+    ["759127o57o8148", "merch"],
+    ["178ok8411a55o5", "deluxe"],
+    ["k4a8955a93o747", "album"],
+    ["89834o94713o21", "preload"],
+    ["o39o87a435a25a", "festival"],
+    ["39ak81277255o9", "gallery"],
+    ["k4ak9okk485712", "schedule"],
+    ["39ak8a12395591", "score"],
+    ["517572321a549a", "trailer"],
+    ["o3982oa93a23k4", "radio"],
+    ["759875393o5253", "collection"],
+    ["9k2a49ook82o57", "box"],
+    ["7599a881942544", "announcealbum"],
+    ["4k138k8okkk483", "longlook"],
+    ["5171972o3ak5oa", "preorders"],
+    ["3928aaa9471o3a", "trailer2"],
+    ["8978kok9385a82", "trailer1"],
+    ["9k2kaa1o3297k9", "longlook"],
+    ["517oa135328155", "preorders"],
+  ]);
+  function newsArtwork(url) {
+    const path = new URL(url).pathname.split("/");
+    return path[1] === "newswire" && path[2] === "article" ? newswireArtwork.get(path[3]) : undefined;
+  }
+
   const channels = [
     { id: "official", label: "新闻", items: [] },
     { id: "cnf", label: "Larp", statsKey: "cnf", items: [], sourceLabel: "GTA HUB" },
@@ -456,8 +484,7 @@
       if (i < 0 || i >= items.length) return;
       index = i;
       const entry = items[i];
-      const generic = ["fix", "delayNov", "delayMay", "fall"].includes(entry.id);
-      banner.className = "cnf-reader-banner cnf-art-" + (generic ? "launch" : entry.id);
+      banner.className = "cnf-reader-banner cnf-art-" + (entry.artwork || "launch");
       if (channel.id !== "official") {
         banner.className = "cnf-reader-banner cnf-project-art cnf-project-" + channel.id;
         banner.replaceChildren();
@@ -534,7 +561,7 @@
 
 
   function article(parent, story, featured, channel) {
-    const compact = channel.id === "official" ? ["fix", "delayNov", "delayMay", "fall"].includes(story.id) : !featured;
+    const compact = channel.id === "official" ? !story.artwork : !featured;
     const card = add(parent, featured ? (compact ? "UVeN0kaD3zv1feMj_mMw5 _3xi-HLpFVHaakihoqhQ_6C" : classes.card) + " cnf-lead" : "UVeN0kaD3zv1feMj_mMw5 _1AYE16384J_ecLpN0sEYc5 cnf-story", "", "article");
     card.dataset.story = story.id;
     if (featured) add(card, classes.featured, channel.id === "official" ? "精选" : "最新版本");
@@ -545,13 +572,13 @@
 
     const row = add(link, classes.contents);
     if (compact) {
-      const icon = add(row, "cnf-bullet-icon", story.id === "fix" || channel.id !== "official" ? "⚒" : "▤", "span");
+      const icon = add(row, "cnf-bullet-icon", story.url.startsWith("https://support.rockstargames.com/") || channel.id !== "official" ? "⚒" : "▤", "span");
       icon.setAttribute("aria-hidden", "true");
     } else {
       const picture = add(row, classes.picture + " cnf-picture");
       picture.setAttribute("aria-hidden", "true");
       if (channel.id === "official") {
-        add(picture, "cnf-art cnf-art-" + story.id);
+        add(picture, "cnf-art cnf-art-" + story.artwork);
       } else {
         const cover = add(picture, "cnf-project-art cnf-project-" + channel.id);
         add(cover, "cnf-project-wordmark", channel.label, "span");
