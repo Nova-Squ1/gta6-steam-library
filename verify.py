@@ -105,7 +105,7 @@ with tempfile.TemporaryDirectory(prefix="gta6-library-test-") as tmp:
             gitee = "https://gitee.com/api/v5/repos/**"
             page.route(gitee, lambda route:route.abort())
             page.goto(url)
-            page.get_by_text("暂时无法从 Gitee 加载文章", exact=False).wait_for(timeout=15000)
+            page.get_by_text("新闻加载失败", exact=False).wait_for(timeout=15000)
             assert page.locator(".cnf-story-link").count() == 0
             page.unroute(gitee)
             page.reload()

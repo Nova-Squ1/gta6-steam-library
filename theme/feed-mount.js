@@ -7,6 +7,12 @@
         populate(panel,channel);
       }
   }
+  function showLoadError(reason, minutes) {
+    newsStatus = minutes
+      ? (reason === "rate-limit" ? "Gitee 请求过于频繁" : "新闻加载失败") + "，将在 " + minutes + " 分钟后自动重试。"
+      : "新闻加载失败，请重新打开库页面。";
+    repaintNews();
+  }
   followFeed(__DISTRIBUTION__, articles => {
     newsStatus = "这个栏目暂时没有文章。";
     for (const channel of channels) {
@@ -16,7 +22,7 @@
     }
     if (activeReader?.open) activeReader.addEventListener("close", repaintNews, {once:true});
     else repaintNews();
-  }, () => {
-    newsStatus = "暂时无法从 Gitee 加载文章。请检查网络后重新打开新闻页。";
-    repaintNews();
-  }).catch(e => console.warn("GTA VI news subscription:", String(e)));
+  }, showLoadError).catch(e => {
+    showLoadError();
+    console.warn("GTA VI news subscription:", String(e));
+  });
