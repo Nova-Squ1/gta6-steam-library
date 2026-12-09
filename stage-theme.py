@@ -1,10 +1,13 @@
 from pathlib import Path
+import base64
 import json
 root=Path(__file__).resolve().parent
 build=root/"build"
 build.mkdir(exist_ok=True)
 src=root/"theme"
 js=(src/"library.js").read_text(encoding="utf8")
+icon = (build / "grid-assets" / "grid_icon.png").read_bytes()
+js = js.replace("__GTA6_READER_ICON__", "data:image/png;base64," + base64.b64encode(icon).decode("ascii"))
 config=json.loads((root/"distribution.json").read_text(encoding="utf8"))
 assets=json.loads((build/"theme-assets.json").read_text(encoding="utf8"))
 if set(assets) != {"images","bundledMetrics"}:

@@ -480,6 +480,10 @@
     const previous = control("上一篇", "▴", () => show(index - 1));
     const next = control("下一篇", "▾", () => show(index + 1));
 
+    const gameIcon = add(controls, "cnf-reader-game-icon", "", "img");
+    gameIcon.src = "__GTA6_READER_ICON__";
+    gameIcon.alt = "Grand Theft Auto VI";
+
     function show(i) {
       if (i < 0 || i >= items.length) return;
       index = i;

@@ -58,10 +58,11 @@ dialog.cnf-reader {
 .cnf-reader-shell { width: min(82%, 920px); position: relative; margin-top: clamp(20px, 6vh, 64px); }
 .cnf-reader-page {
   max-height: min(84vh, var(--cnf-page-height, 84vh));
-  overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  overflow: auto; overscroll-behavior: contain; scrollbar-width: none;
   border: 1px solid #414248; border-radius: 4px; background: #24262b;
   box-shadow: 0 16px 56px #000a;
 }
+.cnf-reader-page::-webkit-scrollbar { display: none; }
 .cnf-reader-banner { width: 100%; aspect-ratio: 5/1; background-color: #202630; background-position: center 43%; background-size: cover; }
 .cnf-reader-header { padding: 18px 25px 16px; background: linear-gradient(110deg,#41424a,#2c3037 80%); }
 .cnf-reader-meta { display:flex; align-items:baseline; gap:7px; color:#b1b2b6; font-size:14px; }
@@ -71,20 +72,37 @@ dialog.cnf-reader {
 .cnf-reader-header h1 { margin: 5px 0 0; color: #e6e6e8; font-size: clamp(21px, 2.2vw, 29px); font-weight: 300; line-height: 1.35; }
 .cnf-reader-body { padding: 24px 25px 27px; background: linear-gradient(115deg,#33343a,#23252a); color:#d0d0d2; font-size:16px; line-height:1.65; }
 .cnf-reader-body p { margin: 0 0 22px; }
-.cnf-reader-controls { position:absolute; left:calc(100% - 7px); top:clamp(18px,4vw,50px); display:grid; gap:7px; }
-.cnf-reader-controls button {
-  display:grid; place-items:center; width:40px; height:28px; padding:0; margin:0;
-  border:1px solid #686972; border-radius:4px; color:#d0d1d8;
-  background:#41424b; font-family:inherit; font-size:22px; line-height:1; cursor:pointer;
+.cnf-reader-controls {
+  --control-size: 49px;
+  position: absolute; left: calc(100% - 23px); top: clamp(18px,4vw,50px);
+  display: grid; grid-template-columns: var(--control-size); gap: 8px;
 }
-.cnf-reader-controls button:first-child { border-radius:50%; height:40px; font-size:30px; font-weight:300; }
+.cnf-reader-controls button, .cnf-reader-game-icon {
+  box-sizing: border-box; width: 100%; margin: 0; border: 1px solid #686972;
+  border-radius: 4px; background: #41424b;
+}
+.cnf-reader-controls button {
+  display: grid; place-items: center; height: 28px; padding: 0;
+  color: #b8bac5; font: inherit; font-size: 0; cursor: pointer;
+}
+.cnf-reader-controls button:first-child, .cnf-reader-game-icon { height: var(--control-size); }
+.cnf-reader-controls button:first-child { position: relative; border-radius: 50%; }
+.cnf-reader-controls button:first-child::before, .cnf-reader-controls button:first-child::after {
+  content: ""; position: absolute; width: 60%; height: 2px; background: currentColor;
+  transform: rotate(45deg);
+}
+.cnf-reader-controls button:first-child::after { transform: rotate(-45deg); }
+.cnf-reader-controls button:nth-child(2)::before, .cnf-reader-controls button:nth-child(3)::before {
+  content: ""; width: 45%; height: 8px; background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cnf-reader-controls button:nth-child(3)::before { transform: rotate(180deg); }
+.cnf-reader-game-icon { display: block; padding: 15%; object-fit: contain; }
 .cnf-reader-controls button:hover:not(:disabled), .cnf-reader-controls button:focus-visible { background:#575a64; color:white; }
 .cnf-reader-controls button:disabled { color:#81838a; opacity:.55; cursor:default; }
 @media(max-width:640px) {
   .cnf-reader-shell { width:calc(100% - 62px); margin-left:-18px; }
-  .cnf-reader-controls { left:calc(100% + 2px); }
-  .cnf-reader-controls button { width:30px; }
-  .cnf-reader-controls button:first-child { height:30px; }
+  .cnf-reader-controls { --control-size: 36px; left:calc(100% - 17px); gap:6px; }
   .cnf-reader-header,.cnf-reader-body { padding:14px 16px; }
 }
 
