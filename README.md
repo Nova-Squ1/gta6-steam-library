@@ -2,6 +2,8 @@
 
 Windows 安装器，为 Steam 库中的 Grand Theft Auto VI 非 Steam 快捷方式添加封面、详情页和双语新闻。安装器自动查找当前用户的 Steam。首次创建快捷方式时，选择本机的游戏启动程序。
 
+![GTA VI 新闻阅读器预览，右侧为文章切换按钮和 VI 图标](docs/images/news-reader.jpg)
+
 ## 新闻订阅
 
 界面提供新闻、Larp、LarpAMD、ReVictory 和 Darner 五个栏目。首次打开需要联网。客户端从 Gitee 下载文章目录和正文，用内置公钥验证目录签名，并校验每个文章包的 SHA-256。此后每 30 分钟检查更新，离线时可阅读已经验证的缓存。订阅地址、分支和公钥见 `distribution.json`。
