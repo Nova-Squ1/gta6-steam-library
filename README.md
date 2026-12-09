@@ -2,7 +2,7 @@
 
 Windows 安装器，为 Steam 库中的 Grand Theft Auto VI 非 Steam 快捷方式添加封面、详情页和双语新闻。安装器自动查找当前用户的 Steam。首次创建快捷方式时，选择本机的游戏启动程序。
 
-![GTA VI 新闻阅读器预览，右侧为文章切换按钮和 VI 图标](docs/images/news-reader.jpg)
+![Steam 客户端实机截图：GTA VI 库详情页、栏目导航和精选新闻](docs/images/library-overview.png)
 
 ## 新闻订阅
 
